@@ -6,9 +6,9 @@ Este repositorio corresponde a una aplicación Rails deliberadamente heredada, d
 
 | Componente     | Versión   |
 | -------------- | --------- |
-| Ruby           | 2.5.9     |
-| Rails          | 5.2.8.1   |
-| Bundler        | 1.17.3    |
+| Ruby           | 2.7.8     |
+| Rails          | 6.0.0     |
+| Bundler        | 2.4.22    |
 | Sidekiq        | 5.2.9     |
 | Redis (server) | 3.2       |
 | Redis (gem)    | ~> 3.3.5  |
@@ -17,7 +17,7 @@ Este repositorio corresponde a una aplicación Rails deliberadamente heredada, d
 
 ## Estado de esta rama
 
-Esta rama corresponde al tramo de actualización hacia Rails 5.2.8.1. La aplicación fue actualizada desde Rails 5.1.7, incorporando cambios relacionados con configuraciones predeterminadas de Rails, manejo de credenciales y archivos propios de esta versión.
+Esta rama corresponde al tramo de actualización hacia Rails 6.0. La aplicación fue actualizada desde Rails 5.2.8.1, incorporando cambios de Ruby, Bundler, configuración de Rails, archivos de inicio, modelos y administración de recursos estáticos.
 
 ## Qué hace
 
@@ -55,7 +55,8 @@ docker compose up
 docker compose run --rm -e RAILS_ENV=test web bundle exec rake db:setup
 
 # Ejecutar la suite completa de pruebas
-docker compose run --rm web bundle exec rake test
+docker compose run --rm web bundle exec rails db:migrate
+docker compose run --rm web bundle exec rails test
 ```
 
 ## Estructura del proyecto
@@ -72,10 +73,14 @@ app/
 │   └── transactions_controller.rb # Controlador interactivo de transacciones
 └── views/
     └── accounts/
+app/assets/
+└── config/
+    └── manifest.js # Configuración de recursos estáticos
 
 test/
 ├── test_helper.rb          # Sidekiq::Testing.fake! + minitest-reporters
 ├── models/
+|   ├── application_record.rb # Base común para los modelos
 │   ├── account_test.rb     # 7 pruebas
 │   └── transaction_test.rb # 9 pruebas
 └── workers/
@@ -94,12 +99,16 @@ Durante la contenerización y configuración de este proyecto Rails 4.2.7.1, se 
    Debido a que las suites de prueba de Rails 4.2 envuelven las pruebas en transacciones de base de datos y les hacen rollback, los callbacks `after_commit` no se ejecutan. Se implementó `after_create` para asegurar que las tareas de Sidekiq se encolen correctamente durante las pruebas.
 4. **Sintaxis obsoleta en Docker Compose:**
    La clave `version` fue eliminada para evitar advertencias con Docker Compose moderno.
-5. **Credenciales cifradas de Rails 5.2:**
-   Rails 5.2 introduce el uso de credenciales cifradas como mecanismo recomendado para manejar información sensible. En este tramo se revisó la migración desde `secrets.yml` hacia credenciales cifradas.
-6. **Archivos nuevos de Rails 5.2:**
-   Se generaron o revisaron archivos propios de Rails 5.2, como `storage.yml`, verificando que no alteraran el comportamiento esperado de la aplicación.
-7. **Actualización de Sidekiq:**
-   Se actualizó Sidekiq para mantener compatibilidad con el entorno de la aplicación y reducir conflictos con dependencias antiguas.
+5. **Actualización de Ruby y Bundler:**
+   Rails 6 requiere una versión más reciente de Ruby, por lo que fue necesario actualizar la imagen base de Docker, la versión de Ruby y la versión de Bundler utilizada por el proyecto.
+6. **Ajustes en archivos de inicio:**
+   La actualización requirió modificar archivos de inicio de la aplicación para mantener compatibilidad con Rails 6 y sus dependencias.
+7. **Base común para los modelos:**
+   Se incorporó una base común para los modelos de la aplicación, siguiendo la convención usada por versiones modernas de Rails.
+8. **Recursos estáticos:**
+   Fue necesario agregar el archivo de configuración requerido para administrar los recursos estáticos de la aplicación en Rails 6.
+9. **Gemas necesarias para Rails 6:**
+   Se actualizaron o incorporaron gemas requeridas por Rails 6, revisando su compatibilidad con el resto del proyecto.
 
 ## Ramas de actualización
 

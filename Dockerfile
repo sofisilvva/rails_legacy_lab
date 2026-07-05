@@ -1,10 +1,5 @@
-FROM ruby:2.5.9-slim
+FROM ruby:2.7.8-slim
 
-# Debian Buster is also EOL — pointing to archive mirrors
-RUN sed -i 's|http://deb.debian.org/debian|http://archive.debian.org/debian|g' /etc/apt/sources.list && \
-    sed -i 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|g' /etc/apt/sources.list && \
-    sed -i '/buster-updates/d' /etc/apt/sources.list && \
-    echo 'Acquire::Check-Valid-Until "false";'; > /etc/apt/apt.conf.d/99no-check-valid-until
 
 # Install system dependencies
 RUN apt-get update -qq && \
@@ -14,8 +9,8 @@ RUN apt-get update -qq && \
       nodejs \
     && rm -rf /var/lib/apt/lists/*
 
-# Stick with Bundler 1.x for the initial Rails 5 transition phase
-RUN gem install bundler -v 1.17.3
+# Stick with Bundler 2.4.x which is compatible with Ruby 2.7
+RUN gem install bundler -v 2.4.22
 
 WORKDIR /app
 
