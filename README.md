@@ -6,8 +6,8 @@ Este repositorio corresponde a una aplicación Rails deliberadamente heredada, d
 
 | Componente     | Versión   |
 | -------------- | --------- |
-| Ruby           | 2.3.8     |
-| Rails          | 4.2.7.1   |
+| Ruby           | 2.5.9     |
+| Rails          | 5.0.7.2   |
 | Bundler        | 1.17.3    |
 | Sidekiq        | 4.2.10    |
 | Redis (server) | 3.2       |
@@ -17,7 +17,7 @@ Este repositorio corresponde a una aplicación Rails deliberadamente heredada, d
 
 ## Estado de esta rama
 
-Esta rama corresponde a la línea base inicial del laboratorio de actualización. La aplicación fue construida con Ruby 2.3.8 y Rails 4.2.7.1, y representa el punto de partida antes de realizar las actualizaciones incrementales en ramas separadas.
+Esta rama corresponde al tramo de actualización hacia Rails 5.0.7.2. La aplicación fue actualizada desde la serie Rails 4.2 hacia Rails 5.0, manteniendo el objetivo de conservar el comportamiento funcional de FinTracker y validar los cambios mediante la suite de pruebas.
 
 ## Qué hace
 
@@ -94,6 +94,10 @@ Durante la contenerización y configuración de este proyecto Rails 4.2.7.1, se 
    Debido a que las suites de prueba de Rails 4.2 envuelven las pruebas en transacciones de base de datos y les hacen rollback, los callbacks `after_commit` no se ejecutan. Se implementó `after_create` para asegurar que las tareas de Sidekiq se encolen correctamente durante las pruebas.
 4. **Sintaxis obsoleta en Docker Compose:**
    La clave `version` fue eliminada para evitar advertencias con Docker Compose moderno.
+5. **Conflictos de dependencias al actualizar hacia Rails 5.0:**
+   Durante este tramo aparecieron conflictos entre las versiones registradas en `Gemfile.lock`, las dependencias asociadas a Rails 4.2 y los requisitos de compatibilidad de Rails 5.0. Por ello, fue necesario revisar qué gemas actualizar, cuáles mantener y qué restricciones antiguas eliminar.
+6. **Revisión de configuración de Rails 5.0:**
+   La actualización requirió revisar archivos de configuración generados o modificados por Rails, además de validar que la aplicación siguiera ejecutándose correctamente después del cambio de versión.
 
 ## Ramas de actualización
 
