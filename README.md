@@ -7,7 +7,7 @@ Este repositorio corresponde a una aplicación Rails deliberadamente heredada, d
 | Componente     | Versión   |
 | -------------- | --------- |
 | Ruby           | 2.5.9     |
-| Rails          | 5_1_7     |
+| Rails          | 5.1.7     |
 | Bundler        | 1.17.3    |
 | Sidekiq        | 4.2.10    |
 | Redis (server) | 3.2       |
