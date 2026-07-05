@@ -1,0 +1,47 @@
+<h2><%= @account.name %></h2>
+<p>Balance: <strong><%= number_to_currency(@account.balance) %></strong></p>
+
+<h3>Transactions</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Type</th>
+      <th>Amount</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @transactions.each do |txn| %>
+      <tr>
+        <td><%= txn.created_at.strftime('%Y-%m-%d %H:%M') %></td>
+        <td><%= txn.kind.capitalize %></td>
+        <td><%= number_to_currency(txn.amount) %></td>
+        <td><%= txn.description %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h3>New Transaction (Simulate Async Balance Recalculation)</h3>
+<%= form_for [@account, Transaction.new] do |f| %>
+  <div style="margin-bottom: 10px;">
+    <%= f.label :kind, "Type" %><br>
+    <%= f.select :kind, Transaction.kinds.keys.map { |k| [k.capitalize, k] } %>
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <%= f.label :amount %><br>
+    <%= f.number_field :amount, step: 0.01, min: 0.01, required: true %>
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <%= f.label :description %><br>
+    <%= f.text_field :description %>
+  </div>
+
+  <%= f.submit "Create Transaction", style: "padding: 5px 15px; background: #007bff; color: #fff; border: 0; border-radius: 4px; cursor: pointer;" %>
+<% end %>
+
+<br><br>
+<%= link_to 'Back', accounts_path %>

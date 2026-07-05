@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FinTracker</title>
+  <%= stylesheet_link_tag    'application', media: 'all' %>
+  <%= javascript_include_tag 'application' %>
+  <%= csrf_meta_tags %>
+</head>
+<body>
+  <header>
+    <h1>FinTracker</h1>
+    <nav>
+      <%= link_to 'Accounts', accounts_path %>
+    </nav>
+  </header>
+  <main>
+    <% if flash[:notice] %>
+      <div style="background-color: #d4edda; color: #155724; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+    <% if flash[:alert] %>
+      <div style="background-color: #f8d7da; color: #721c24; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+    <%= yield %>
+  </main>
+</body>
+</html>

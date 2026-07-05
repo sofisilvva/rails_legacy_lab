@@ -1,0 +1,18 @@
+# See https://help.github.com/articles/ignoring-files for more.
+#
+# Temporary files
+/tmp/*
+!/tmp/.keep
+/log/*
+!/log/.keep
+
+# Database
+/db/*.sqlite3
+/db/*.sqlite3-journal
+
+# Bundler
+/.bundle
+/vendor/bundle
+
+# Environment
+/.env
