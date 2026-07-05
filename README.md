@@ -7,7 +7,7 @@ Este repositorio corresponde a una aplicación Rails deliberadamente heredada, d
 | Componente     | Versión   |
 | -------------- | --------- |
 | Ruby           | 2.3.8     |
-| Rails          | 4.2.7.1   |
+| Rails          | 4.2.11.3  |
 | Bundler        | 1.17.3    |
 | Sidekiq        | 4.2.10    |
 | Redis (server) | 3.2       |
@@ -17,7 +17,7 @@ Este repositorio corresponde a una aplicación Rails deliberadamente heredada, d
 
 ## Estado de esta rama
 
-Esta rama corresponde a la línea base inicial del laboratorio de actualización. La aplicación fue construida con Ruby 2.3.8 y Rails 4.2.7.1, y representa el punto de partida antes de realizar las actualizaciones incrementales en ramas separadas.
+Esta rama corresponde al primer tramo de actualización del laboratorio. La aplicación fue actualizada desde Rails 4.2.7.1 hacia Rails 4.2.11.3, manteniendo Ruby 2.3.8. Este tramo permite validar una actualización dentro de la misma serie de Rails antes de avanzar hacia versiones mayores.
 
 ## Qué hace
 
@@ -94,6 +94,8 @@ Durante la contenerización y configuración de este proyecto Rails 4.2.7.1, se 
    Debido a que las suites de prueba de Rails 4.2 envuelven las pruebas en transacciones de base de datos y les hacen rollback, los callbacks `after_commit` no se ejecutan. Se implementó `after_create` para asegurar que las tareas de Sidekiq se encolen correctamente durante las pruebas.
 4. **Sintaxis obsoleta en Docker Compose:**
    La clave `version` fue eliminada para evitar advertencias con Docker Compose moderno.
+5. **Actualización dentro de Rails 4.2:**
+   Aunque el cambio se mantiene dentro de la misma serie de Rails, fue necesario revisar el `Gemfile`, actualizar el `Gemfile.lock`, reconstruir los contenedores y ejecutar nuevamente la suite de pruebas.
 
 ## Ramas de actualización
 
