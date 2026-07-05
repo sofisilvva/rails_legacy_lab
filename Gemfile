@@ -1,17 +1,10 @@
 source 'https://rubygems.org'
 
-gem 'rails', '4.2.7.1'
-gem 'sqlite3', '~> 1.3.13'
+gem 'rails', '~> 5.1.7'
+gem 'sqlite3', '~> 1.4.0'
 gem 'sidekiq', '4.2.10'
 gem 'redis', '~> 3.3.5'
-gem 'sinatra', '~> 1.4.0', require: nil
-
-# Pin transitive dependencies to versions compatible with Rails 4.2 / Ruby 2.3.
-# Without these pins, Bundler resolves to latest versions that break on old Nokogiri.
-gem 'nokogiri', '~> 1.10.0'
-gem 'loofah', '~> 2.3.0'
-gem 'rails-html-sanitizer', '~> 1.0.3'
-gem 'rake', '~> 12.0'
+gem 'sinatra', '~> 2.0', require: nil
 
 # Use SCSS for stylesheets
 gem 'sass-rails', '~> 5.0'
@@ -21,7 +14,7 @@ gem 'uglifier', '>= 1.3.0'
 gem 'jquery-rails'
 
 group :development, :test do
-  gem 'byebug'
+  gem 'byebug', '~> 11.1'
 end
 
 group :test do
