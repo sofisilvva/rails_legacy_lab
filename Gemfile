@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-gem 'rails', '4.2.7.1'
+gem 'rails', '4.2.11.3'
 gem 'sqlite3', '~> 1.3.13'
 gem 'sidekiq', '4.2.10'
 gem 'redis', '~> 3.3.5'
