@@ -6,18 +6,18 @@ Este repositorio corresponde a una aplicación Rails deliberadamente heredada, d
 
 | Componente     | Versión   |
 | -------------- | --------- |
-| Ruby           | 2.3.8     |
-| Rails          | 4.2.7.1   |
+| Ruby           | 2.5.9     |
+| Rails          | 5.1.7     |
 | Bundler        | 1.17.3    |
 | Sidekiq        | 4.2.10    |
 | Redis (server) | 3.2       |
 | Redis (gem)    | ~> 3.3.5  |
-| SQLite3        | ~> 1.3.13 |
+| SQLite3        | ~> 1.4    |
 | Minitest       | ~> 5.10   |
 
 ## Estado de esta rama
 
-Esta rama corresponde a la línea base inicial del laboratorio de actualización. La aplicación fue construida con Ruby 2.3.8 y Rails 4.2.7.1, y representa el punto de partida antes de realizar las actualizaciones incrementales en ramas separadas.
+Esta rama corresponde al tramo de actualización hacia Rails 5.1.7. La aplicación fue actualizada desde Rails 5.0.7.2, incorporando ajustes de configuración y dependencias necesarios para mantener compatibilidad con esta versión.
 
 ## Qué hace
 
@@ -94,6 +94,12 @@ Durante la contenerización y configuración de este proyecto Rails 4.2.7.1, se 
    Debido a que las suites de prueba de Rails 4.2 envuelven las pruebas en transacciones de base de datos y les hacen rollback, los callbacks `after_commit` no se ejecutan. Se implementó `after_create` para asegurar que las tareas de Sidekiq se encolen correctamente durante las pruebas.
 4. **Sintaxis obsoleta en Docker Compose:**
    La clave `version` fue eliminada para evitar advertencias con Docker Compose moderno.
+5. **Cambios de configuración en Rails 5.1:**
+   En este tramo se revisaron configuraciones antiguas de Rails y se eliminaron opciones que ya no correspondían a la nueva versión.
+6. **Actualización de archivos estáticos:**
+   Fue necesario revisar la configuración asociada a archivos estáticos para mantener el funcionamiento de la aplicación después de la actualización.
+7. **Uso de `rails app:update`:**
+   Se ejecutó `rails app:update` para revisar archivos sugeridos por Rails. Los cambios generados fueron revisados antes de incorporarse.
 
 ## Ramas de actualización
 
